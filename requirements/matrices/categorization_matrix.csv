@@ -1,0 +1,7 @@
+ReqID,Title,SWEBOKCategory,ISO25010Attribute,StakeholderPriority,Volatility,ValidationMethod
+REQ-001,User Authentication,Functional,Functional Suitability,Must Have,Low,Integration Test
+REQ-002,Database Query Latency,Nonfunctional (QoS),Performance Efficiency,Should Have,Medium,JMeter Load Test
+REQ-003,Sensitive Data Encryption,Nonfunctional (QoS),Security,Must Have,Low,Vulnerability Scan
+REQ-004,Supported Environments,Technology Constraint,Portability,Must Have,Low,Docker Verification
+REQ-005,Availability Guarantee,Nonfunctional (QoS),Reliability,Must Have,Low,SLA Audit Log
+REQ-006,Third Party Gateway,Technology Constraint,Compatibility,Could Have,High,API Mock Verification

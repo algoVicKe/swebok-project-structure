@@ -1,0 +1,41 @@
+name: Architecture Conformance & Metrics Scan
+# SWEBOK Chapter 3.4: DevOps Architecture Practices (CI/CD pipelines as code)
+
+on:
+  push:
+    branches: [ main, dev ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  conformance-and-complexity:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Codebase
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Lint & Static Analysis Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install radon lizard
+
+      - name: Run Layer Conformance Checker
+        run: |
+          python project-structure-1/architecture/scripts/conformance_checker.py ./src
+
+      - name: Compute Code Complexity Metrics
+        run: |
+          python project-structure-1/architecture/scripts/code_metrics_analyzer.py ./src
+
+      - name: Run Software Composition Analysis (SCA)
+        uses: dependency-check/Dependency-Check_Action@main
+        with:
+          project: 'SWEBOK Core Services'
+          path: '.'
+          format: 'HTML'
+          args: '--config project-structure-1/requirements/templates/dependency-check-config.xml'

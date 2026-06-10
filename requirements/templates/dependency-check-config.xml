@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!-- SWEBOK Chapter 1.6: Technology Constraints (Software Composition Analysis Configuration) -->
+<!-- Standard configuration for OWASP Dependency-Check static analysis scan -->
+<analysis xmlns="https://jeremylong.github.io/DependencyCheck/dependency-check.2.5.xsd">
+    <settings>
+        <failBuildOnCVSS>7.0</failBuildOnCVSS>
+        <autoUpdate>true</autoUpdate>
+        <connectionTimeout>10000</connectionTimeout>
+        <dataDirectory>${user.home}/.dependency-check/data</dataDirectory>
+    </settings>
+    <suppressFile>
+        <filePath>dependency-suppressions.xml</filePath>
+    </suppressFile>
+    <hints>
+        <hint>
+            <givenValue>jackson-databind</givenValue>
+            <addValue>cpe:/a:fasterxml:jackson-databind</addValue>
+        </hint>
+    </hints>
+</analysis>

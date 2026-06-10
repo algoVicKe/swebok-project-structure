@@ -1,0 +1,42 @@
+@startuml Use Case Diagram Template
+' SWEBOK Chapter 1.4: Functional Requirements (Use Case Modeling)
+' Renderable on GitHub if using a PlantUML viewer or CI step
+
+skinparam handwritten false
+skinparam monochrome false
+skinparam packageStyle rect
+skinparam shadowing true
+
+title System Boundary Use Case Diagram Template
+
+actor "Primary Stakeholder / User" as User
+actor "Administrator" as Admin
+actor "External Payment Gateway" as PaymentGateway <<Service>>
+
+package "System Under Design" {
+    usecase "Register Account" as UC_Register
+    usecase "Submit Order" as UC_SubmitOrder
+    usecase "Process Payment" as UC_Payment
+    usecase "Manage User Catalog" as UC_ManageCatalog
+    usecase "Send Verification Email" as UC_VerifyEmail
+}
+
+' Actor interactions
+User --> UC_Register
+User --> UC_SubmitOrder
+
+Admin --> UC_ManageCatalog
+
+' Relationships between use cases
+UC_Register ..> UC_VerifyEmail : <<include>>
+UC_SubmitOrder ..> UC_Payment : <<include>>
+
+' External system connections
+UC_Payment --> PaymentGateway
+
+note right of UC_Payment
+  Payment Gateway must comply with PCI-DSS.
+  Nonfunctional requirement: Timeout under 5s.
+end note
+
+@endum

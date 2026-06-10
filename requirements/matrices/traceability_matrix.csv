@@ -1,0 +1,7 @@
+ReqID,SourceDoc,DesignModule,CodeFile,TestCase,VerifiedBy
+REQ-001,SRS-Sec-3.1,AuthService,src/services/auth.py,tests/test_auth.py,Unit Tests
+REQ-002,SRS-Sec-3.2,DatabasePool,src/database/pool.py,tests/perf_db.jmx,JMeter Integration
+REQ-003,SRS-Sec-3.3,CryptoUtil,src/utils/crypto.py,tests/test_crypto.py,Static Audit
+REQ-004,SLA-Sec-1.1,DockerEnv,Dockerfile,workflows/test_runner.yml,Docker Compose
+REQ-005,SLA-Sec-1.2,MonitorDaemon,src/monitors/ping.py,tests/test_uptime.py,SLA Script
+REQ-006,SRS-Sec-3.4,MockGateway,src/gateways/mock.py,tests/test_gateway.py,Mock Server

@@ -1,0 +1,7 @@
+ReqID,Priority,ValueContribution,CostComplexity,RiskOfOmission,Approver
+REQ-001,Must Have,Critical,Medium,High,Sponsor
+REQ-002,Should Have,High,Low,Medium,Tech Lead
+REQ-003,Must Have,Critical,High,High,Compliance Officer
+REQ-004,Must Have,Medium,Low,Medium,Operations Lead
+REQ-005,Must Have,High,Medium,High,Tech Lead
+REQ-006,Could Have,Low,Low,Low,Product Manager

@@ -1,0 +1,8 @@
+QualityAttribute,Refinement,ScenarioID,ScenarioDescription,ImportanceToSystem,DifficultyToImplement
+Performance,Latency,QAS-PERF-01,Respond to search queries under 150ms under peak load (500 reqs/sec),High,Medium
+Performance,Throughput,QAS-PERF-02,Process 200 write transactions per second without data loss,High,High
+Availability,Fault Tolerance,QAS-AVAIL-01,Throttle request spikes exceeding 100 reqs/sec per IP using rate limiting,High,Low
+Availability,Recoverability,QAS-AVAIL-02,Database failover to replica completes within 30 seconds after crash,Medium,High
+Security,Confidentiality,QAS-SEC-01,All user PII fields are encrypted at rest with AES-256,High,Medium
+Security,Integrity,QAS-SEC-02,Failed login attempts lock accounts after 5 tries,Medium,Low
+Modifiability,Extensibility,QAS-MOD-01,Add a new external payment gateway client within 3 developer days,Medium,Medium

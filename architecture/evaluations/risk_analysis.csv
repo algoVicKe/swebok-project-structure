@@ -1,0 +1,6 @@
+ID,Type,TargetScenario,Description,AssociatedComponent,MitigationAction
+REG-001,Risk,QAS-PERF-01,Stale database reads from Redis cache under concurrent write traffic,CacheService,Set short TTL limits (e.g. 5 seconds) and write-through cache logic
+REG-002,Sensitivity Point,QAS-PERF-02,Throughput is highly sensitive to database connection pool size limits,DatabasePool,Perform capacity testing to determine optimal pool bounds
+REG-003,Tradeoff,QAS-SEC-01,AES-256 database field encryption increases security but degrades query latency,CryptoUtil,Use database-level indexed search extensions
+REG-004,Non-Risk,QAS-AVAIL-01,Rate limiting IP requests has low implementation cost and high availability impact,API Gateway,Deploy default rate limiter template
+REG-005,Risk,QAS-AVAIL-02,Single point of failure if primary DB replica sync lag exceeds SLA thresholds,DatabaseReplica,Setup real-time sync latency monitoring alerts

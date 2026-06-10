@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: SWEBOK Reference API Contract
+  description: |
+    Standard REST API contract specification. Maps to SWEBOK Chapter 2.2 (REST Architectural Style).
+    Ensures consistent communication schemas between frontend and backend services.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080/api/v1
+    description: Local development environment
+paths:
+  /users/register:
+    post:
+      summary: Register a new user account
+      description: Triggers validation processes and sends a verification link if successful.
+      operationId: registerUser
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserRegistration'
+      responses:
+        '201':
+          description: User registered successfully. Triggers REQ-001.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RegistrationSuccess'
+        '400':
+          description: Invalid inputs or registration policy violation.
+components:
+  schemas:
+    UserRegistration:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+          example: user@example.com
+        password:
+          type: string
+          format: password
+          minLength: 12
+          example: "SecurePass123!"
+    RegistrationSuccess:
+      type: object
+      properties:
+        userId:
+          type: string
+          format: uuid
+          example: d3b07384-d113-4956-a5db-2512f5dd723d
+        status:
+          type: string
+          example: "VerificationEmailSent"

@@ -1,0 +1,7 @@
+StakeholderID,Class,PrimaryConcern,RequirementsCategory,InfluenceLevel,ContactPerson
+STK-001,End Customer,Ease of Use & Privacy,Functional / Security,High,Product Manager
+STK-002,System Administrator,System Stability & Recovery,Nonfunctional (Reliability),High,Lead DevOps Engineer
+STK-003,Security Auditor,Regulatory Compliance,Nonfunctional (Security),High,Compliance Officer
+STK-004,Database Administrator,Resource Efficiency,Technology Constraint,Medium,Lead DBA
+STK-005,Billing Officer,Billing Accuracy,Functional,Medium,Finance Manager
+STK-006,Third Party Provider,API Compatibility,Technology Constraint,Low,Partner Integration Liaison

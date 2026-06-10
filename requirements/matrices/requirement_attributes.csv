@@ -1,0 +1,7 @@
+ReqID,Rationale,TriggerEvent,StabilityRating,ChangeCount,LastUpdated,Version
+REQ-001,Verify user identity,User submits registration form,Stable,0,2026-06-10,v1.0.0
+REQ-002,Maintain database response speed,High concurrent traffic query,Moderate,1,2026-06-10,v1.0.1
+REQ-003,Data protection compliance,Sensitive user data write,Stable,0,2026-06-10,v1.0.0
+REQ-004,Standardize runtime environment,System initialization,Stable,0,2026-06-10,v1.0.0
+REQ-005,Fulfill client reliability SLA,System heartbeat check,Stable,0,2026-06-10,v1.0.0
+REQ-006,Allow sandbox testing,Mock environment switch,Volatile,3,2026-06-10,v1.2.0

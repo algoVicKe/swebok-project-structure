@@ -1,0 +1,7 @@
+ReqID,VolatilityClass,LikelihoodOfChange,ImpactOnArchitecture,MitigationStrategy
+REQ-001,Stable,Low,Low,None - Core architecture dependency
+REQ-002,Moderate,Medium,Medium,Isolate database queries behind repository pattern
+REQ-003,Stable,Low,High,Isolate cryptography tools inside utility module
+REQ-004,Stable,Low,Low,Standardize container images
+REQ-005,Stable,Low,Medium,Decouple monitoring engine from core logic
+REQ-006,Volatile,High,Low,Use feature flags to enable/disable gateway integration

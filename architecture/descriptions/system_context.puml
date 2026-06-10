@@ -1,0 +1,25 @@
+@startuml System Context Diagram Template
+' SWEBOK Chapter 3.2.1: Context Diagram (PlantUML)
+' Mappings to C4 Model: System Context level
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+
+title System Context Diagram - Core Application
+
+Person(customer, "Customer", "A user of the application who registers and executes transactions.")
+Person(admin, "System Administrator", "Monitors performance, audits transactions, and manages catalogs.")
+
+System(coreApp, "Core Software System", "Processes registrations, manages user profiles, and enforces security constraints.")
+
+System_Ext(emailGateway, "SMTP Email Gateway", "Sends verification and transaction notification emails.")
+System_Ext(paymentProvider, "Payment Provider Gateway", "Processes credit card and electronic transactions.")
+
+Rel(customer, coreApp, "Uses", "HTTPS/REST")
+Rel(admin, coreApp, "Monitors & Configures", "HTTPS/Console")
+
+Rel_R(coreApp, emailGateway, "Triggers dispatches", "SMTP")
+Rel_L(coreApp, paymentProvider, "Initiates payments", "HTTPS/JSON")
+
+@endum
